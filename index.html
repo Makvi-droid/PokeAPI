@@ -6,20 +6,36 @@
     <title>PokeAPI</title>
   </head>
   <body>
-    <script>
-      //fetch api using async await
+    <input type="text" placeholder="Enter a pokemon name" id="pokemonInput" />
+    <button id="btn">Show Pokemon</button>
 
-      fetchAPI();
+    <script>
+      const btn = document.getElementById("btn");
+
+      btn.addEventListener("click", () => {
+        fetchAPI();
+      });
+
+      //fetch api using async await
 
       async function fetchAPI() {
         try {
+          const pokemonInput = document
+            .getElementById("pokemonInput")
+            .value.toLowerCase();
           const respone = await fetch(
-            "https://pokeapi.co/api/v2/pokemon/charizard",
+            `https://pokeapi.co/api/v2/pokemon/${pokemonInput}`,
           );
           console.log(respone);
-
           const data = await respone.json();
-          console.log(data.name);
+          console.log(data);
+
+          const pokemon = data.sprites.front_default;
+          const pokemonImg = document.createElement("img");
+
+          pokemonImg.src = pokemon;
+          pokemonImg.style.display = "block";
+          document.body.appendChild(pokemonImg);
         } catch (error) {
           console.error(error);
         }
