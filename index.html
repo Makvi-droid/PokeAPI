@@ -7,37 +7,46 @@
   </head>
   <body>
     <input type="text" placeholder="Enter a pokemon name" id="pokemonInput" />
-    <button id="btn">Show Pokemon</button>
+    <button id="btn">Show Pokemon</button><br />
+    <img src="" alt="pokemon" id="pokemonImage" style="display: none" /><br />
+    <ul id="abilities-list">
+      <li></li>
+    </ul>
 
     <script>
+      const pokemonInput = document.getElementById("pokemonInput");
+
       const btn = document.getElementById("btn");
 
       btn.addEventListener("click", () => {
-        fetchAPI();
+        const targetPokemon = pokemonInput.value.toLowerCase();
+        if (pokemonInput.value == "") {
+          alert("pls type a pokemon name");
+          return;
+        }
+        fetchAPI(targetPokemon);
+        pokemonInput.value = "";
       });
 
       //fetch api using async await
-
-      async function fetchAPI() {
+      async function fetchAPI(name) {
         try {
-          const pokemonInput = document
-            .getElementById("pokemonInput")
-            .value.toLowerCase();
           const respone = await fetch(
-            `https://pokeapi.co/api/v2/pokemon/${pokemonInput}`,
+            `https://pokeapi.co/api/v2/pokemon/${name}`,
           );
           console.log(respone);
           const data = await respone.json();
           console.log(data);
 
           const pokemon = data.sprites.front_default;
-          const pokemonImg = document.createElement("img");
+          const pokemonImg = document.getElementById("pokemonImage");
 
           pokemonImg.src = pokemon;
           pokemonImg.style.display = "block";
-          document.body.appendChild(pokemonImg);
+          document.body.append(pokemonImg);
         } catch (error) {
           console.error(error);
+          alert("Pokemon does not exist");
         }
       }
 
