@@ -3,60 +3,135 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PokeAPI</title>
+    <meta
+      name="description"
+      content="Explore Pokémon, their abilities, evolutions, types, and habitats."
+    />
+    <title>Pokédex — Pokémon Explorer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
-    <input type="text" placeholder="Enter a pokemon name" id="pokemonInput" />
-    <button id="btn">Show Pokemon</button><br />
-    <img src="" alt="pokemon" id="pokemonImage" style="display: none" /><br />
-    <ul id="abilities-list">
-      <li></li>
-    </ul>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Pokédex home">
+        <span class="brand-ball" aria-hidden="true"></span>
+        <span>POKÉDEX</span>
+      </a>
+      <button
+        class="theme-toggle"
+        id="themeToggle"
+        type="button"
+        aria-label="Switch to dark mode"
+      >
+        <span aria-hidden="true" id="themeIcon">☾</span>
+        <span id="themeLabel">Dark mode</span>
+      </button>
+    </header>
 
-    <script>
-      const pokemonInput = document.getElementById("pokemonInput");
+    <main class="page-shell">
+      <section class="search-panel" aria-labelledby="pageTitle">
+        <p class="eyebrow">YOUR FIELD GUIDE</p>
+        <h1 id="pageTitle">Who's that Pokémon?</h1>
+        <p class="intro">Look up a Pokémon to explore its world.</p>
+        <form class="search-form" id="searchForm">
+          <label class="visually-hidden" for="pokemonInput">Pokémon name or number</label>
+          <input
+            type="search"
+            placeholder="Try Pikachu or 25"
+            id="pokemonInput"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" id="btn">Search <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="search-status" id="searchStatus" role="status" aria-live="polite">
+          Search by name or Pokédex number.
+        </p>
+      </section>
 
-      const btn = document.getElementById("btn");
+      <section class="pokemon-hero card" id="pokemonCard" aria-live="polite">
+        <div class="pokemon-copy">
+          <p class="eyebrow" id="pokemonNumber">POKÉDEX ENTRY</p>
+          <h2 id="pokemonName">Ready to explore?</h2>
+          <p class="pokemon-subtitle" id="pokemonSubtitle">
+            Your next discovery is just a search away.
+          </p>
+          <div class="type-list" id="typeList" aria-label="Pokémon types"></div>
+        </div>
+        <div class="pokemon-art">
+          <div class="art-orbit" aria-hidden="true"></div>
+          <img
+            id="pokemonImage"
+            src=""
+            alt=""
+            hidden
+          />
+          <span class="art-placeholder" id="artPlaceholder" aria-hidden="true">?</span>
+        </div>
+      </section>
 
-      btn.addEventListener("click", () => {
-        const targetPokemon = pokemonInput.value.toLowerCase();
-        if (pokemonInput.value == "") {
-          alert("pls type a pokemon name");
-          return;
-        }
-        fetchAPI(targetPokemon);
-        pokemonInput.value = "";
-      });
+      <div class="details-grid">
+        <section class="card detail-card" aria-labelledby="abilitiesHeading">
+          <div class="section-heading">
+            <span class="section-icon" aria-hidden="true">✦</span>
+            <div>
+              <p class="eyebrow">SPECIAL SKILLS</p>
+              <h2 id="abilitiesHeading">Abilities</h2>
+            </div>
+          </div>
+          <div class="detail-content" id="abilitiesList">
+            <p class="empty-state">Search for a Pokémon to see its abilities.</p>
+          </div>
+          <p class="fine-print">
+            PokéAPI doesn't provide ability-specific pictures, so each ability is shown
+            with its description instead.
+          </p>
+        </section>
 
-      //fetch api using async await
-      async function fetchAPI(name) {
-        try {
-          const respone = await fetch(
-            `https://pokeapi.co/api/v2/pokemon/${name}`,
-          );
-          console.log(respone);
-          const data = await respone.json();
-          console.log(data);
+        <section class="card detail-card" aria-labelledby="evolutionHeading">
+          <div class="section-heading">
+            <span class="section-icon" aria-hidden="true">↗</span>
+            <div>
+              <p class="eyebrow">GROWING STRONGER</p>
+              <h2 id="evolutionHeading">Evolution line</h2>
+            </div>
+          </div>
+          <div class="detail-content" id="evolutionList">
+            <p class="empty-state">Evolution details will appear here.</p>
+          </div>
+        </section>
 
-          const pokemon = data.sprites.front_default;
-          const pokemonImg = document.getElementById("pokemonImage");
+        <section class="card detail-card" aria-labelledby="matchupsHeading">
+          <div class="section-heading">
+            <span class="section-icon" aria-hidden="true">⚔</span>
+            <div>
+              <p class="eyebrow">BATTLE NOTES</p>
+              <h2 id="matchupsHeading">Type matchups</h2>
+            </div>
+          </div>
+          <div class="detail-content" id="matchupsList">
+            <p class="empty-state">Weaknesses and strengths will appear here.</p>
+          </div>
+        </section>
 
-          pokemonImg.src = pokemon;
-          pokemonImg.style.display = "block";
-          document.body.append(pokemonImg);
-        } catch (error) {
-          console.error(error);
-          alert("Pokemon does not exist");
-        }
-      }
+        <section class="card detail-card" aria-labelledby="habitatHeading">
+          <div class="section-heading">
+            <span class="section-icon" aria-hidden="true">⌖</span>
+            <div>
+              <p class="eyebrow">OUT IN THE WILD</p>
+              <h2 id="habitatHeading">Habitat & locations</h2>
+            </div>
+          </div>
+          <div class="detail-content" id="habitatList">
+            <p class="empty-state">Habitat and encounter locations will appear here.</p>
+          </div>
+        </section>
+      </div>
 
-      /*
-    //fetch api using promises
-      fetch("https://pokeapi.co/api/v2/pokemon/pikachu")
-        .then((response) => response.json(), console.log(response))
-        .then((data) => console.log(data.abilities))
-        .catch((error) => console.log(error));
-        */
-    </script>
+      <footer>
+        <span>Made for curious trainers</span>
+        <span>Pokémon data provided by <a href="https://pokeapi.co/" target="_blank" rel="noreferrer">PokéAPI</a></span>
+      </footer>
+    </main>
   </body>
 </html>
